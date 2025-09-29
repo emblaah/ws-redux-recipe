@@ -1,13 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { recipeApi } from "../features/recipes/recipesApi";
 import { favoriteSlice } from "../features/favorites/favoritesSlice";
-
 // ...
 
 export const store = configureStore({
   reducer: {
-    ["recipeApi"]: recipeApi.reducer,
-    ["favorites"]: favoriteSlice.reducer,
+    favorites: favoriteSlice.reducer,
+    [recipeApi.reducerPath]: recipeApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(recipeApi.middleware),
